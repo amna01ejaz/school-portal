@@ -3,20 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Records Overview</title>
+  <title>Academic Studio — Dynamic Student Dashboard</title>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
+    :root,
+    [data-theme="grape-blue"] {
+      --bg-canvas: #0f0b1e;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.24), transparent 42%),
+                     radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.24), transparent 45%),
+                     #0f0b1e;
+      --surface: rgba(24, 19, 46, 0.88);
+      --surface-elevated: rgba(34, 27, 66, 0.95);
+      --surface-hover: rgba(124, 58, 237, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --success: #15803d;
-      --warning: #b45309;
+      --border: rgba(167, 139, 250, 0.22);
+      --accent-1: #8b5cf6;
+      --accent-2: #3b82f6;
+      --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --info: #60a5fa;
+      --info-bg: rgba(59, 130, 246, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.18);
+      --shadow: 0 14px 34px -10px rgba(4, 2, 14, 0.65);
+    }
+
+    [data-theme="pink-charcoal"] {
+      --bg-canvas: #121215;
+      --bg-gradient: radial-gradient(circle at 15% 12%, rgba(244, 114, 182, 0.22), transparent 42%),
+                     radial-gradient(circle at 85% 18%, rgba(251, 207, 232, 0.14), transparent 45%),
+                     #121215;
+      --surface: rgba(24, 24, 29, 0.9);
+      --surface-elevated: rgba(34, 34, 41, 0.96);
+      --surface-hover: rgba(244, 114, 182, 0.12);
+      --text-primary: #fdf2f8;
+      --text-secondary: #e2d9e0;
+      --text-muted: #a195a3;
+      --border: rgba(244, 114, 182, 0.24);
+      --accent-1: #f472b6;
+      --accent-2: #ec4899;
+      --accent-gradient: linear-gradient(135deg, #f9a8d4 0%, #ec4899 100%);
+      --accent-soft: rgba(244, 114, 182, 0.18);
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.16);
+      --info: #f9a8d4;
+      --info-bg: rgba(244, 114, 182, 0.16);
+      --warning: #fcd34d;
+      --warning-bg: rgba(252, 211, 77, 0.16);
+      --danger: #fda4af;
+      --danger-bg: rgba(251, 113, 133, 0.18);
+      --shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.72);
     }
 
     * {
@@ -27,129 +68,263 @@
 
     body {
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg-gradient);
+      background-color: var(--bg-canvas);
       color: var(--text-primary);
+      min-height: 100vh;
       line-height: 1.5;
-      padding: 40px 24px;
-      -webkit-font-smoothing: antialiased;
+      padding: 32px 20px 56px;
+      transition: background 0.25s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1140px;
       margin: 0 auto;
     }
 
     /* Header */
-    .page-header {
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(12px);
     }
 
-    .page-header h1 {
-      font-size: 1.5rem;
-      font-weight: 600;
+    .brand-title {
+      font-size: 1.55rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--text-primary);
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .page-header .meta {
-      font-size: 0.875rem;
+    .brand-subtitle {
+      font-size: 0.88rem;
       color: var(--text-secondary);
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn.active {
+      background: var(--accent-gradient);
+      color: #ffffff;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
-      height: 38px;
-      padding: 0 16px;
-      font-size: 0.875rem;
-      font-weight: 500;
+      background: var(--accent-gradient);
       color: #ffffff;
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 18px -4px rgba(99, 102, 241, 0.45);
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
+      opacity: 0.94;
     }
 
-    .btn-secondary {
-      height: 38px;
-      padding: 0 14px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg);
+    .btn-ghost {
+      background: var(--surface-elevated);
       color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      font-size: 0.84rem;
     }
 
-    /* Summary Metrics */
-    .metrics {
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    @media (max-width: 820px) {
-      .metrics {
+    @media (max-width: 880px) {
+      .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 480px) {
-      .metrics {
+      .kpi-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .metric-card {
+    .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
     }
 
-    .metric-label {
-      font-size: 0.8125rem;
-      font-weight: 500;
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent-gradient);
+      opacity: 0.85;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-meta {
+      font-size: 0.8rem;
       color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Analytics Breakdown Strip */
+    .breakdown-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .breakdown-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .breakdown-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .prog-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
       margin-bottom: 8px;
     }
 
-    .metric-value {
-      font-size: 1.75rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-primary);
+    .prog-bar-track {
+      height: 7px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
     }
 
-    /* Main Data Panel */
+    .prog-bar-fill {
+      height: 100%;
+      background: var(--accent-gradient);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .prog-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Main Table Panel */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
       overflow: hidden;
     }
 
     .toolbar {
-      padding: 16px 20px;
+      padding: 18px 22px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -167,20 +342,20 @@
 
     .input,
     .select {
-      height: 38px;
-      padding: 0 12px;
-      font-size: 0.875rem;
-      color: var(--text-primary);
-      background: var(--surface);
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-family: inherit;
     }
 
     .input {
       min-width: 220px;
       flex: 1;
-      max-width: 340px;
+      max-width: 320px;
     }
 
     .input::placeholder {
@@ -190,18 +365,24 @@
     .input:focus,
     .select:focus {
       outline: none;
-      border-color: var(--accent);
+      border-color: var(--accent-1);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .count-summary {
-      font-size: 0.8125rem;
+    .right-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .record-counter {
+      font-size: 0.82rem;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Table */
-    .table-container {
+    .table-wrap {
       overflow-x: auto;
     }
 
@@ -212,40 +393,33 @@
 
     th {
       text-align: left;
-      font-size: 0.75rem;
-      font-weight: 600;
+      padding: 13px 20px;
+      font-size: 0.74rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      background: var(--bg);
-      padding: 12px 20px;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-elevated);
       border-bottom: 1px solid var(--border);
       user-select: none;
     }
 
     th.sortable {
       cursor: pointer;
-      transition: color 0.15s ease;
     }
 
     th.sortable:hover {
       color: var(--text-primary);
     }
 
-    .sort-indicator {
-      margin-left: 5px;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    th.active-sort .sort-indicator {
-      color: var(--accent);
+    .sort-arrow {
+      margin-left: 4px;
+      font-size: 0.72rem;
     }
 
     td {
       padding: 14px 20px;
-      font-size: 0.875rem;
-      color: var(--text-primary);
+      font-size: 0.88rem;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
@@ -255,75 +429,120 @@
     }
 
     tbody tr:hover {
-      background-color: #f8fafc;
+      background: var(--surface-hover);
     }
 
-    .reg-id {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8125rem;
-      color: var(--text-secondary);
+    .reg-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      padding: 3px 8px;
+      border-radius: 6px;
     }
 
-    .cgpa-cell {
-      font-weight: 600;
+    .cgpa-val {
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
-    .standing {
+    .pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.8125rem;
-      font-weight: 500;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-    }
-
-    .standing-honors {
+    .pill-honors {
+      background: var(--success-bg);
       color: var(--success);
     }
 
-    .standing-honors .dot {
-      background-color: var(--success);
+    .pill-good {
+      background: var(--info-bg);
+      color: var(--info);
     }
 
-    .standing-good {
-      color: var(--text-secondary);
-    }
-
-    .standing-good .dot {
-      background-color: var(--accent);
-    }
-
-    .standing-review {
+    .pill-review {
+      background: var(--warning-bg);
       color: var(--warning);
     }
 
-    .standing-review .dot {
-      background-color: var(--warning);
+    .row-actions {
+      display: flex;
+      gap: 6px;
     }
 
-    .empty-state {
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+    }
+
+    .btn-sm:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-sm.delete {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-sm.delete:hover {
+      opacity: 0.85;
+    }
+
+    .empty-box {
       text-align: center;
-      padding: 40px 20px;
-      color: var(--text-secondary);
-      font-size: 0.875rem;
+      padding: 44px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-1);
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-size: 0.86rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.35);
+      background: rgba(5, 3, 12, 0.68);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 50;
+      z-index: 80;
     }
 
     .modal-backdrop.open {
@@ -332,145 +551,52 @@
 
     .modal {
       width: 100%;
-      max-width: 440px;
-      background: var(--surface);
+      max-width: 450px;
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 24px;
-      box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
+      box-shadow: var(--shadow);
     }
 
-    .modal-header {
+    .modal h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .modal p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
       margin-bottom: 18px;
     }
 
-    .modal-header h2 {
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .modal-header p {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .field {
+    .form-group {
       margin-bottom: 14px;
     }
 
-    .field label {
+    .form-group label {
       display: block;
-      font-size: 0.8125rem;
-      font-weight: 500;
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
 
-    .field .input,
-    .field .select {
+    .form-group .input,
+    .form-group .select {
       width: 100%;
       max-width: none;
     }
 
-    .form-error {
-      font-size: 0.8rem;
-      color: #b91c1c;
-      margin-bottom: 12px;
-      min-height: 18px;
+    .error-msg {
+      min-height: 20px;
+      font-size: 0.82rem;
+      color: var(--danger);
+      margin-bottom: 10px;
     }
 
-    .modal-actions {
+    .modal-footer {
       display: flex;
       justify-content: flex-end;
-      gap: 10px;
-      margin-top: 8px;
-    }
-  </style>
-</head>
-<body>
-  <main class="container">
-    <header class="page-header">
-      <div>
-        <h1>Student Academic Records</h1>
-        <p class="meta">Database Application Development &bull; Presentation Layer</p>
-      </div>
-      <button type="button" id="openModalBtn" class="btn-primary">+ Add Student</button>
-    </header>
-
-    <section class="metrics" aria-label="Summary metrics">
-      <div class="metric-card">
-        <div class="metric-label">Total Students</div>
-        <div class="metric-value" id="totalCount">0</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Average CGPA</div>
-        <div class="metric-value" id="avgCgpa">0.00</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Dean's List (&ge; 3.70)</div>
-        <div class="metric-value" id="honorsCount">0</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Displayed Records</div>
-        <div class="metric-value" id="visibleCount">0</div>
-      </div>
-    </section>
-
-    <section class="panel" aria-label="Student records table">
-      <div class="toolbar">
-        <div class="filters">
-          <input
-            type="search"
-            id="searchInput"
-            class="input"
-            placeholder="Search by name or registration ID..."
-            aria-label="Search by name or registration ID"
-          />
-          <select id="programSelect" class="select" aria-label="Filter by program">
-            <option value="ALL">All Programs</option>
-            <option value="BS Data Science">BS Data Science</option>
-            <option value="BS Artificial Intelligence">BS Artificial Intelligence</option>
-            <option value="BS Software Engineering">BS Software Engineering</option>
-          </select>
-          <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
-        </div>
-        <div class="count-summary" id="countSummary">0 of 0 records</div>
-      </div>
-
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th class="sortable" data-sort="regId">
-                Registration ID <span class="sort-indicator" id="sort-regId">&#8597;</span>
-              </th>
-              <th class="sortable" data-sort="name">
-                Student Name <span class="sort-indicator" id="sort-name">&#8597;</span>
-              </th>
-              <th class="sortable" data-sort="program">
-                Program <span class="sort-indicator" id="sort-program">&#8597;</span>
-              </th>
-              <th class="sortable" data-sort="cgpa">
-                CGPA <span class="sort-indicator" id="sort-cgpa">&#8597;</span>
-              </th>
-              <th class="sortable" data-sort="standing">
-                Standing <span class="sort-indicator" id="sort-standing">&#8597;</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody id="recordsBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <!-- Add Student Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 id="modalTitle">Add Student Record</h2>
-        <p>Enter student details to update the dashboard view.</p>
-      </div>
-      <form id="studentForm" nov
+      gap:
