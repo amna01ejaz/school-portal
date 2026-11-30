@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Academic Studio — Dynamic Student Dashboard</title>
+  <title>Student Academic Studio</title>
   <style>
     :root,
     [data-theme="grape-blue"] {
       --bg-canvas: #0f0b1e;
-      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.24), transparent 42%),
-                     radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.24), transparent 45%),
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.25), transparent 42%),
+                     radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.25), transparent 45%),
                      #0f0b1e;
-      --surface: rgba(24, 19, 46, 0.88);
-      --surface-elevated: rgba(34, 27, 66, 0.95);
+      --surface: rgba(24, 19, 46, 0.9);
+      --surface-elevated: rgba(34, 27, 66, 0.96);
       --surface-hover: rgba(124, 58, 237, 0.14);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --border: rgba(167, 139, 250, 0.22);
+      --border: rgba(167, 139, 250, 0.24);
       --accent-1: #8b5cf6;
-      --accent-2: #3b82f6;
       --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
       --accent-soft: rgba(99, 102, 241, 0.18);
       --success: #34d399;
@@ -30,7 +29,6 @@
       --warning-bg: rgba(245, 158, 11, 0.18);
       --danger: #fb7185;
       --danger-bg: rgba(244, 63, 94, 0.18);
-      --shadow: 0 14px 34px -10px rgba(4, 2, 14, 0.65);
     }
 
     [data-theme="pink-charcoal"] {
@@ -38,7 +36,7 @@
       --bg-gradient: radial-gradient(circle at 15% 12%, rgba(244, 114, 182, 0.22), transparent 42%),
                      radial-gradient(circle at 85% 18%, rgba(251, 207, 232, 0.14), transparent 45%),
                      #121215;
-      --surface: rgba(24, 24, 29, 0.9);
+      --surface: rgba(24, 24, 29, 0.92);
       --surface-elevated: rgba(34, 34, 41, 0.96);
       --surface-hover: rgba(244, 114, 182, 0.12);
       --text-primary: #fdf2f8;
@@ -46,7 +44,6 @@
       --text-muted: #a195a3;
       --border: rgba(244, 114, 182, 0.24);
       --accent-1: #f472b6;
-      --accent-2: #ec4899;
       --accent-gradient: linear-gradient(135deg, #f9a8d4 0%, #ec4899 100%);
       --accent-soft: rgba(244, 114, 182, 0.18);
       --success: #4ade80;
@@ -57,69 +54,46 @@
       --warning-bg: rgba(252, 211, 77, 0.16);
       --danger: #fda4af;
       --danger-bg: rgba(251, 113, 133, 0.18);
-      --shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.72);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
       background: var(--bg-gradient);
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       min-height: 100vh;
-      line-height: 1.5;
       padding: 32px 20px 56px;
-      transition: background 0.25s ease, color 0.2s ease;
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
 
-    /* Header */
     .topbar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px 26px;
-      box-shadow: var(--shadow);
+      padding: 20px 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 22px;
-      backdrop-filter: blur(12px);
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
     .brand-title {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
       background: var(--accent-gradient);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .brand-subtitle {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
+    .brand-subtitle { color: var(--text-secondary); font-size: 0.88rem; margin-top: 2px; }
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .theme-switch {
       display: inline-flex;
@@ -139,192 +113,58 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .theme-btn.active {
-      background: var(--accent-gradient);
-      color: #ffffff;
-    }
+    .theme-btn.active { background: var(--accent-gradient); color: #fff; }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border-radius: 10px;
-      font-weight: 600;
-      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
+    button { font-family: inherit; cursor: pointer; border-radius: 10px; font-weight: 600; }
 
     .btn-primary {
       background: var(--accent-gradient);
-      color: #ffffff;
+      color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 10px 16px;
       font-size: 0.88rem;
-      box-shadow: 0 6px 18px -4px rgba(99, 102, 241, 0.45);
-    }
-
-    .btn-primary:hover {
-      opacity: 0.94;
     }
 
     .btn-ghost {
       background: var(--surface-elevated);
       color: var(--text-primary);
       border: 1px solid var(--border);
-      padding: 9px 14px;
+      padding: 8px 13px;
       font-size: 0.84rem;
     }
 
-    .btn-ghost:hover {
-      background: var(--surface-hover);
-    }
-
-    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
-    @media (max-width: 880px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 480px) {
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
 
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
+      padding: 18px;
     }
 
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--accent-gradient);
-      opacity: 0.85;
-    }
+    .kpi-label { font-size: 0.76rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-meta { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
 
-    .kpi-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .kpi-value {
-      font-size: 1.85rem;
-      font-weight: 700;
-      margin-top: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .kpi-meta {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    /* Analytics Breakdown Strip */
-    .breakdown-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
-    }
-
-    .breakdown-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .breakdown-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    @media (max-width: 760px) {
-      .breakdown-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .prog-item {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .prog-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .prog-bar-track {
-      height: 7px;
-      background: rgba(148, 163, 184, 0.2);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .prog-bar-fill {
-      height: 100%;
-      background: var(--accent-gradient);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .prog-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    /* Main Table Panel */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      box-shadow: var(--shadow);
       overflow: hidden;
     }
 
     .toolbar {
-      padding: 18px 22px;
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -333,18 +173,12 @@
       gap: 12px;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      flex: 1;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; }
 
-    .input,
-    .select {
-      height: 40px;
-      padding: 0 13px;
-      border-radius: 10px;
+    .input, .select {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-elevated);
       color: var(--text-primary);
@@ -352,129 +186,49 @@
       font-family: inherit;
     }
 
-    .input {
-      min-width: 220px;
-      flex: 1;
-      max-width: 320px;
-    }
+    .input { min-width: 200px; flex: 1; max-width: 300px; }
 
-    .input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .input:focus,
-    .select:focus {
-      outline: none;
-      border-color: var(--accent-1);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .right-tools {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .record-counter {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
 
     th {
       text-align: left;
-      padding: 13px 20px;
+      padding: 12px 18px;
       font-size: 0.74rem;
-      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--text-muted);
       background: var(--surface-elevated);
       border-bottom: 1px solid var(--border);
-      user-select: none;
-    }
-
-    th.sortable {
       cursor: pointer;
     }
 
-    th.sortable:hover {
-      color: var(--text-primary);
-    }
-
-    .sort-arrow {
-      margin-left: 4px;
-      font-size: 0.72rem;
-    }
-
     td {
-      padding: 14px 20px;
+      padding: 13px 18px;
       font-size: 0.88rem;
       border-bottom: 1px solid var(--border);
-      vertical-align: middle;
     }
 
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: var(--surface-hover);
-    }
+    tbody tr:hover { background: var(--surface-hover); }
 
     .reg-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
       background: var(--accent-soft);
-      color: var(--text-primary);
       padding: 3px 8px;
       border-radius: 6px;
-    }
-
-    .cgpa-val {
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
     }
 
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      display: inline-block;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
     }
 
-    .pill-honors {
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .pill-good {
-      background: var(--info-bg);
-      color: var(--info);
-    }
-
-    .pill-review {
-      background: var(--warning-bg);
-      color: var(--warning);
-    }
-
-    .row-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .pill-honors { background: var(--success-bg); color: var(--success); }
+    .pill-good { background: var(--info-bg); color: var(--info); }
+    .pill-review { background: var(--warning-bg); color: var(--warning); }
 
     .btn-sm {
       padding: 5px 10px;
@@ -483,120 +237,361 @@
       border: 1px solid var(--border);
       background: var(--surface-elevated);
       color: var(--text-primary);
+      margin-right: 4px;
     }
 
-    .btn-sm:hover {
-      background: var(--accent-soft);
-    }
+    .btn-sm.delete { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
 
-    .btn-sm.delete {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: transparent;
-    }
-
-    .btn-sm.delete:hover {
-      opacity: 0.85;
-    }
-
-    .empty-box {
-      text-align: center;
-      padding: 44px 20px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--surface-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent-1);
-      padding: 12px 18px;
-      border-radius: 10px;
-      box-shadow: var(--shadow);
-      font-size: 0.86rem;
-      font-weight: 500;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 100;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 3, 12, 0.68);
-      backdrop-filter: blur(4px);
+      background: rgba(5, 3, 12, 0.7);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 80;
+      z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 450px;
+      max-width: 430px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 22px;
     }
 
-    .modal h2 {
-      font-size: 1.2rem;
-      font-weight: 700;
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 5px; }
+    .form-group .input, .form-group .select { width: 100%; max-width: none; }
+    .error-msg { color: var(--danger); font-size: 0.82rem; min-height: 18px; margin-bottom: 8px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; }
+  </style>
+</head>
+<body data-theme="grape-blue">
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1 class="brand-title">Student Academic Studio</h1>
+        <p class="brand-subtitle">Dynamic Student Records &amp; Analytics Dashboard</p>
+      </div>
+      <div class="header-actions">
+        <div class="theme-switch">
+          <button type="button" class="theme-btn active" data-theme-choice="grape-blue">Grape + Blue</button>
+          <button type="button" class="theme-btn" data-theme-choice="pink-charcoal">Pink + Charcoal</button>
+        </div>
+        <button type="button" id="openAddModalBtn" class="btn-primary">+ Add Student</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Students</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-meta">Active records</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mean CGPA</div>
+        <div class="kpi-value" id="kpiMean">0.00</div>
+        <div class="kpi-meta">Out of 4.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Dean's Honors</div>
+        <div class="kpi-value" id="kpiHonors">0</div>
+        <div class="kpi-meta">CGPA &ge; 3.70</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Top CGPA</div>
+        <div class="kpi-value" id="kpiTop">0.00</div>
+        <div class="kpi-meta" id="kpiTopName">-</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="filters">
+          <input type="search" id="searchBox" class="input" placeholder="Search name or reg. ID..." />
+          <select id="filterProgram" class="select">
+            <option value="ALL">All Programs</option>
+            <option value="BS Data Science">BS Data Science</option>
+            <option value="BS Artificial Intelligence">BS Artificial Intelligence</option>
+            <option value="BS Software Engineering">BS Software Engineering</option>
+          </select>
+          <button type="button" id="clearFiltersBtn" class="btn-ghost">Reset</button>
+        </div>
+        <div class="header-actions">
+          <span id="visibleCounter" class="kpi-meta">0 shown</span>
+          <button type="button" id="exportCsvBtn" class="btn-ghost">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-col="regId">Reg. ID</th>
+              <th data-col="name">Student Name</th>
+              <th data-col="program">Program</th>
+              <th data-col="cgpa">CGPA</th>
+              <th>Standing</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="studentModal">
+    <div class="modal">
+      <h2 id="modalHeading">Add Student Record</h2>
+      <p class="brand-subtitle" style="margin-bottom: 14px;">Enter student details below.</p>
+      <form id="modalForm" novalidate>
+        <div class="form-group">
+          <label for="inputRegId">Registration ID</label>
+          <input type="text" id="inputRegId" class="input" placeholder="BSDS-2025-006" required />
+        </div>
+        <div class="form-group">
+          <label for="inputName">Full Name</label>
+          <input type="text" id="inputName" class="input" placeholder="Zainab Fatima" required />
+        </div>
+        <div class="form-group">
+          <label for="inputProgram">Program</label>
+          <select id="inputProgram" class="select">
+            <option value="BS Data Science">BS Data Science</option>
+            <option value="BS Artificial Intelligence">BS Artificial Intelligence</option>
+            <option value="BS Software Engineering">BS Software Engineering</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="inputCgpa">CGPA (0.00 - 4.00)</label>
+          <input type="number" id="inputCgpa" class="input" step="0.01" min="0" max="4" placeholder="3.85" required />
+        </div>
+        <div class="error-msg" id="modalError"></div>
+        <div class="modal-footer">
+          <button type="button" id="closeModalBtn" class="btn-ghost">Cancel</button>
+          <button type="submit" id="saveStudentBtn" class="btn-primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "student_studio_records_v1";
+    const DEFAULT_DATA = [
+      { regId: "BSDS-2024-001", name: "Ali Ahmed", program: "BS Data Science", cgpa: 3.65 },
+      { regId: "BSDS-2024-002", name: "Usman Khan", program: "BS Data Science", cgpa: 3.82 },
+      { regId: "BSAI-2024-003", name: "Ayesha Tariq", program: "BS Artificial Intelligence", cgpa: 3.74 },
+      { regId: "BSSE-2024-004", name: "Bilal Raza", program: "BS Software Engineering", cgpa: 3.18 }
+    ];
+
+    let students = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [...DEFAULT_DATA];
+    let sortCol = "regId";
+    let sortDir = "asc";
+    let editingRegId = null;
+
+    const searchBox = document.getElementById("searchBox");
+    const filterProgram = document.getElementById("filterProgram");
+    const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+    const studentRows = document.getElementById("studentRows");
+    const visibleCounter = document.getElementById("visibleCounter");
+
+    const kpiTotal = document.getElementById("kpiTotal");
+    const kpiMean = document.getElementById("kpiMean");
+    const kpiHonors = document.getElementById("kpiHonors");
+    const kpiTop = document.getElementById("kpiTop");
+    const kpiTopName = document.getElementById("kpiTopName");
+
+    const studentModal = document.getElementById("studentModal");
+    const openAddModalBtn = document.getElementById("openAddModalBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalForm = document.getElementById("modalForm");
+    const modalHeading = document.getElementById("modalHeading");
+    const modalError = document.getElementById("modalError");
+    const inputRegId = document.getElementById("inputRegId");
+    const inputName = document.getElementById("inputName");
+    const inputProgram = document.getElementById("inputProgram");
+    const inputCgpa = document.getElementById("inputCgpa");
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
     }
 
-    .modal p {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-      margin-bottom: 18px;
+    function standingBadge(cgpa) {
+      if (cgpa >= 3.70) return `<span class="pill pill-honors">Dean's Honors</span>`;
+      if (cgpa >= 3.00) return `<span class="pill pill-good">Good Standing</span>`;
+      return `<span class="pill pill-review">Review</span>`;
     }
 
-    .form-group {
-      margin-bottom: 14px;
+    function updateKPIs() {
+      kpiTotal.textContent = students.length;
+      kpiHonors.textContent = students.filter((s) => s.cgpa >= 3.70).length;
+      if (!students.length) {
+        kpiMean.textContent = "0.00";
+        kpiTop.textContent = "0.00";
+        kpiTopName.textContent = "-";
+        return;
+      }
+      const mean = students.reduce((sum, s) => sum + s.cgpa, 0) / students.length;
+      kpiMean.textContent = mean.toFixed(2);
+      const top = students.reduce((best, cur) => (cur.cgpa > best.cgpa ? cur : best), students[0]);
+      kpiTop.textContent = top.cgpa.toFixed(2);
+      kpiTopName.textContent = top.name;
     }
 
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
+    function getRows() {
+      const q = searchBox.value.trim().toLowerCase();
+      const prog = filterProgram.value;
+      const factor = sortDir === "asc" ? 1 : -1;
+
+      return students
+        .filter((s) => {
+          const okProg = prog === "ALL" || s.program === prog;
+          const okQuery = !q || s.name.toLowerCase().includes(q) || s.regId.toLowerCase().includes(q);
+          return okProg && okQuery;
+        })
+        .sort((a, b) => {
+          if (sortCol === "cgpa") return (a.cgpa - b.cgpa) * factor;
+          return String(a[sortCol]).localeCompare(String(b[sortCol])) * factor;
+        });
     }
 
-    .form-group .input,
-    .form-group .select {
-      width: 100%;
-      max-width: none;
+    function render() {
+      updateKPIs();
+      const rows = getRows();
+      visibleCounter.textContent = `${rows.length} of ${students.length} shown`;
+
+      if (!rows.length) {
+        studentRows.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;">No matching records.</td></tr>`;
+        return;
+      }
+
+      studentRows.innerHTML = rows
+        .map(
+          (s) => `
+          <tr>
+            <td><span class="reg-code">${s.regId}</span></td>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.program}</td>
+            <td><strong>${s.cgpa.toFixed(2)}</strong></td>
+            <td>${standingBadge(s.cgpa)}</td>
+            <td>
+              <button type="button" class="btn-sm" onclick="editRecord('${s.regId}')">Edit</button>
+              <button type="button" class="btn-sm delete" onclick="deleteRecord('${s.regId}')">Delete</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
     }
 
-    .error-msg {
-      min-height: 20px;
-      font-size: 0.82rem;
-      color: var(--danger);
-      margin-bottom: 10px;
-    }
+    window.editRecord = function (regId) {
+      const item = students.find((s) => s.regId === regId);
+      if (!item) return;
+      editingRegId = item.regId;
+      modalHeading.textContent = "Edit Student Record";
+      modalError.textContent = "";
+      inputRegId.value = item.regId;
+      inputName.value = item.name;
+      inputProgram.value = item.program;
+      inputCgpa.value = item.cgpa;
+      studentModal.classList.add("open");
+    };
 
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap:
+    window.deleteRecord = function (regId) {
+      students = students.filter((s) => s.regId !== regId);
+      persist();
+      render();
+    };
+
+    openAddModalBtn.addEventListener("click", () => {
+      editingRegId = null;
+      modalHeading.textContent = "Add Student Record";
+      modalError.textContent = "";
+      modalForm.reset();
+      studentModal.classList.add("open");
+    });
+
+    closeModalBtn.addEventListener("click", () => studentModal.classList.remove("open"));
+    studentModal.addEventListener("click", (e) => {
+      if (e.target === studentModal) studentModal.classList.remove("open");
+    });
+
+    modalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const regId = inputRegId.value.trim();
+      const name = inputName.value.trim();
+      const program = inputProgram.value;
+      const cgpa = parseFloat(inputCgpa.value);
+
+      if (!regId || !name) {
+        modalError.textContent = "Registration ID and Name are required.";
+        return;
+      }
+      if (Number.isNaN(cgpa) || cgpa < 0 || cgpa > 4) {
+        modalError.textContent = "Enter a valid CGPA between 0.00 and 4.00.";
+        return;
+      }
+      const duplicate = students.some(
+        (s) => s.regId.toLowerCase() === regId.toLowerCase() && s.regId !== editingRegId
+      );
+      if (duplicate) {
+        modalError.textContent = "This Registration ID already exists.";
+        return;
+      }
+
+      if (editingRegId) {
+        students = students.map((s) => (s.regId === editingRegId ? { regId, name, program, cgpa } : s));
+      } else {
+        students.push({ regId, name, program, cgpa });
+      }
+      persist();
+      studentModal.classList.remove("open");
+      render();
+    });
+
+    document.querySelectorAll("th[data-col]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const col = th.dataset.col;
+        sortDir = sortCol === col && sortDir === "asc" ? "desc" : "asc";
+        sortCol = col;
+        render();
+      });
+    });
+
+    searchBox.addEventListener("input", render);
+    filterProgram.addEventListener("change", render);
+    clearFiltersBtn.addEventListener("click", () => {
+      searchBox.value = "";
+      filterProgram.value = "ALL";
+      render();
+    });
+
+    exportCsvBtn.addEventListener("click", () => {
+      const lines = ["Registration ID,Name,Program,CGPA"].concat(
+        getRows().map((r) => `"${r.regId}","${r.name}","${r.program}",${r.cgpa.toFixed(2)}`)
+      );
+      const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "students.csv";
+      a.click();
+    });
+
+    document.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.setAttribute("data-theme", btn.dataset.themeChoice);
+        document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
