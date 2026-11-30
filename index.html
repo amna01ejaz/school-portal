@@ -3,24 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Academic Analytics & Records Dashboard</title>
+  <title>Student Records Overview</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --primary: #1e3a8a;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --text: #0f172a;
-      --muted: #64748b;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
       --border: #e2e8f0;
-      --success-bg: #dcfce7;
-      --success-text: #166534;
-      --info-bg: #e0f2fe;
-      --info-text: #075985;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #15803d;
+      --warning: #b45309;
     }
 
     * {
@@ -30,214 +25,164 @@
     }
 
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--text-primary);
       line-height: 1.5;
-      padding: 28px 16px 48px;
+      padding: 40px 24px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .app-shell {
-      max-width: 1080px;
+    .container {
+      max-width: 1040px;
       margin: 0 auto;
     }
 
-    .topbar {
+    /* Header */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .page-header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .page-header .meta {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* Summary Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .metric-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    /* Main Data Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .toolbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      gap: 12px;
     }
 
-    .topbar h1 {
-      font-size: 1.45rem;
-      color: var(--primary);
-      letter-spacing: -0.01em;
-    }
-
-    .topbar p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .tier-pill {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .kpi-value {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 4px;
-    }
-
-    .kpi-note {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .panel-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 820px) {
-      .panel-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .card-subtitle {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .controls-row {
+    .filters {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
-    }
-
-    input, select {
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      background: #fff;
-      color: var(--text);
-    }
-
-    input:focus, select:focus {
-      outline: 2px solid rgba(29, 78, 216, 0.2);
-      border-color: var(--primary-hover);
-    }
-
-    .search-input {
-      flex: 1;
-      min-width: 190px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      flex: 1;
     }
 
-    .form-grid .full-width {
-      grid-column: 1 / -1;
-    }
-
-    @media (max-width: 520px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    button {
-      padding: 10px 15px;
-      border: none;
+    .input,
+    .select {
+      height: 38px;
+      padding: 0 12px;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input {
+      min-width: 240px;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input:focus,
+    .select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-reset {
+      height: 38px;
+      padding: 0 14px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--primary-hover);
-      color: #fff;
+    .btn-reset:hover {
+      background: var(--bg);
+      color: var(--text-primary);
     }
 
-    .btn-primary:hover {
-      background: var(--primary);
+    .count-summary {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
     }
 
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
-    .btn-danger-sm {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      border-radius: 6px;
-    }
-
-    .btn-danger-sm:hover {
-      background: #fecaca;
-    }
-
-    .status-bar {
-      margin-top: 12px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .table-wrap {
+    /* Table */
+    .table-container {
       overflow-x: auto;
-      margin-top: 10px;
     }
 
     table {
@@ -245,283 +190,244 @@
       border-collapse: collapse;
     }
 
-    th, td {
+    th {
       text-align: left;
-      padding: 11px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      background: var(--bg);
+      padding: 12px 20px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
     }
 
-    th {
-      background: var(--surface-subtle);
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      font-weight: 700;
+    td {
+      padding: 14px 20px;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
     }
 
     tbody tr:hover {
-      background: #f8fafc;
+      background-color: #f8fafc;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
+    .reg-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .cgpa-cell {
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
 
-    .badge-honor {
-      background: var(--success-bg);
-      color: var(--success-text);
+    .standing {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8125rem;
+      font-weight: 500;
     }
 
-    .badge-good {
-      background: var(--info-bg);
-      color: var(--info-text);
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
     }
 
-    .badge-review {
-      background: var(--warn-bg);
-      color: var(--warn-text);
+    .standing-honors {
+      color: var(--success);
+    }
+
+    .standing-honors .dot {
+      background-color: var(--success);
+    }
+
+    .standing-good {
+      color: var(--text-secondary);
+    }
+
+    .standing-good .dot {
+      background-color: var(--accent);
+    }
+
+    .standing-review {
+      color: var(--warning);
+    }
+
+    .standing-review .dot {
+      background-color: var(--warning);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div>
-        <h1>Student Academic Records Dashboard</h1>
-        <p>Database Application Development • Interactive UI &amp; Record Management View</p>
-      </div>
-      <span class="tier-pill">Presentation Tier • HTML / CSS / JS</span>
+  <main class="container">
+    <header class="page-header">
+      <h1>Student Academic Records</h1>
+      <span class="meta">Database Application Development &bull; Presentation Layer</span>
     </header>
 
-    <section class="kpi-grid" aria-label="Key academic metrics">
-      <div class="kpi-card">
-        <div class="kpi-label">Total Students</div>
-        <div class="kpi-value" id="kpiTotal">0</div>
-        <div class="kpi-note">In current dataset</div>
+    <section class="metrics" aria-label="Summary metrics">
+      <div class="metric-card">
+        <div class="metric-label">Total Students</div>
+        <div class="metric-value" id="totalCount">0</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Average CGPA</div>
-        <div class="kpi-value" id="kpiAvgCgpa">0.00</div>
-        <div class="kpi-note">Out of 4.00 scale</div>
+      <div class="metric-card">
+        <div class="metric-label">Average CGPA</div>
+        <div class="metric-value" id="avgCgpa">0.00</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Honors Standing</div>
-        <div class="kpi-value" id="kpiHonors">0</div>
-        <div class="kpi-note">CGPA &ge; 3.70</div>
+      <div class="metric-card">
+        <div class="metric-label">Dean's List (&ge; 3.70)</div>
+        <div class="metric-value" id="honorsCount">0</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Showing Records</div>
-        <div class="kpi-value" id="kpiVisible">0</div>
-        <div class="kpi-note">Active filter view</div>
+      <div class="metric-card">
+        <div class="metric-label">Displayed Records</div>
+        <div class="metric-value" id="visibleCount">0</div>
       </div>
     </section>
 
-    <section class="panel-grid">
-      <div class="card">
-        <h2 class="card-title">Search &amp; Filter Records</h2>
-        <p class="card-subtitle">Filter students by registration number, name, or program.</p>
-        <form id="filterForm" class="controls-row">
+    <section class="panel" aria-label="Student records table">
+      <div class="toolbar">
+        <div class="filters">
           <input
-            type="text"
+            type="search"
             id="searchInput"
-            class="search-input"
-            placeholder="Search reg. no. or student name..."
-            aria-label="Search students"
+            class="input"
+            placeholder="Search by name or registration ID..."
+            aria-label="Search by name or registration ID"
           />
-          <select id="programFilter" aria-label="Filter by program">
+          <select id="programSelect" class="select" aria-label="Filter by program">
             <option value="ALL">All Programs</option>
             <option value="BS Data Science">BS Data Science</option>
             <option value="BS Artificial Intelligence">BS Artificial Intelligence</option>
             <option value="BS Software Engineering">BS Software Engineering</option>
           </select>
-          <button type="submit" class="btn-primary">Apply</button>
-          <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset</button>
-        </form>
-        <div id="statusMessage" class="status-bar">Ready — displaying initial academic records.</div>
+          <button type="button" id="resetBtn" class="btn-reset">Reset</button>
+        </div>
+        <div class="count-summary" id="countSummary">0 of 0 records</div>
       </div>
 
-      <div class="card">
-        <h2 class="card-title">Add Student Record</h2>
-        <p class="card-subtitle">Append a new record to preview live dashboard updates.</p>
-        <form id="addStudentForm" class="form-grid">
-          <input type="text" id="regNoInput" placeholder="Reg. No. (e.g., BSDS-2025-010)" required />
-          <input type="text" id="nameInput" placeholder="Full Name" required />
-          <select id="programInput" required>
-            <option value="BS Data Science">BS Data Science</option>
-            <option value="BS Artificial Intelligence">BS Artificial Intelligence</option>
-            <option value="BS Software Engineering">BS Software Engineering</option>
-          </select>
-          <input type="number" id="cgpaInput" placeholder="CGPA (0.00 - 4.00)" step="0.01" min="0" max="4" required />
-          <div class="full-width">
-            <button type="submit" class="btn-primary" style="width: 100%;">Add Student to Dashboard</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2 class="card-title">Enrolled Students Directory</h2>
-      <p class="card-subtitle">Structured tabular view aligned with relational student table fields.</p>
-      <div class="table-wrap">
+      <div class="table-container">
         <table>
           <thead>
             <tr>
-              <th>Reg. No.</th>
+              <th>Registration ID</th>
               <th>Student Name</th>
               <th>Program</th>
               <th>CGPA</th>
               <th>Standing</th>
-              <th>Action</th>
             </tr>
           </thead>
-          <tbody id="studentTableBody"></tbody>
+          <tbody id="recordsBody"></tbody>
         </table>
       </div>
     </section>
-  </div>
+  </main>
 
   <script>
-    let students = [
-      { reg_no: "BSDS-2024-001", name: "Ali Ahmed", program: "BS Data Science", cgpa: 3.65 },
-      { reg_no: "BSDS-2024-002", name: "Usman Khan", program: "BS Data Science", cgpa: 3.82 },
-      { reg_no: "BSAI-2024-003", name: "Ayesha Tariq", program: "BS Artificial Intelligence", cgpa: 3.74 },
-      { reg_no: "BSSE-2024-004", name: "Bilal Raza", program: "BS Software Engineering", cgpa: 3.18 }
+    const records = [
+      { regId: "BSDS-2024-001", name: "Ali Ahmed", program: "BS Data Science", cgpa: 3.65 },
+      { regId: "BSDS-2024-002", name: "Usman Khan", program: "BS Data Science", cgpa: 3.82 },
+      { regId: "BSAI-2024-003", name: "Ayesha Tariq", program: "BS Artificial Intelligence", cgpa: 3.74 },
+      { regId: "BSSE-2024-004", name: "Bilal Raza", program: "BS Software Engineering", cgpa: 3.18 },
+      { regId: "BSDS-2024-005", name: "Hina Mahmood", program: "BS Data Science", cgpa: 3.91 }
     ];
 
-    const tableBody = document.getElementById("studentTableBody");
-    const filterForm = document.getElementById("filterForm");
     const searchInput = document.getElementById("searchInput");
-    const programFilter = document.getElementById("programFilter");
-    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
-    const statusMessage = document.getElementById("statusMessage");
-    const addStudentForm = document.getElementById("addStudentForm");
+    const programSelect = document.getElementById("programSelect");
+    const resetBtn = document.getElementById("resetBtn");
+    const recordsBody = document.getElementById("recordsBody");
+    const countSummary = document.getElementById("countSummary");
 
-    const kpiTotal = document.getElementById("kpiTotal");
-    const kpiAvgCgpa = document.getElementById("kpiAvgCgpa");
-    const kpiHonors = document.getElementById("kpiHonors");
-    const kpiVisible = document.getElementById("kpiVisible");
+    const totalCountEl = document.getElementById("totalCount");
+    const avgCgpaEl = document.getElementById("avgCgpa");
+    const honorsCountEl = document.getElementById("honorsCount");
+    const visibleCountEl = document.getElementById("visibleCount");
 
-    function getStandingBadge(cgpa) {
-      const val = Number(cgpa);
-      if (val >= 3.70) {
-        return `<span class="badge badge-honor">Dean's Honors</span>`;
+    function formatStanding(cgpa) {
+      if (cgpa >= 3.70) {
+        return `<span class="standing standing-honors"><span class="dot"></span>Dean's Honors</span>`;
       }
-      if (val >= 3.00) {
-        return `<span class="badge badge-good">Good Standing</span>`;
+      if (cgpa >= 3.00) {
+        return `<span class="standing standing-good"><span class="dot"></span>Good Standing</span>`;
       }
-      return `<span class="badge badge-review">Academic Review</span>`;
+      return `<span class="standing standing-review"><span class="dot"></span>Review</span>`;
     }
 
-    function updateKPIs(visibleList) {
-      kpiTotal.textContent = students.length;
-      kpiVisible.textContent = visibleList.length;
+    function updateMetrics(filtered) {
+      totalCountEl.textContent = records.length;
+      visibleCountEl.textContent = filtered.length;
+      honorsCountEl.textContent = records.filter((r) => r.cgpa >= 3.70).length;
 
-      const honorsCount = students.filter((s) => Number(s.cgpa) >= 3.70).length;
-      kpiHonors.textContent = honorsCount;
-
-      if (students.length === 0) {
-        kpiAvgCgpa.textContent = "0.00";
-        return;
-      }
-      const sum = students.reduce((acc, s) => acc + Number(s.cgpa), 0);
-      kpiAvgCgpa.textContent = (sum / students.length).toFixed(2);
+      const avg = records.length
+        ? (records.reduce((sum, r) => sum + r.cgpa, 0) / records.length).toFixed(2)
+        : "0.00";
+      avgCgpaEl.textContent = avg;
+      countSummary.textContent = `${filtered.length} of ${records.length} records`;
     }
 
-    function getFilteredStudents() {
-      const q = searchInput.value.trim().toLowerCase();
-      const prog = programFilter.value;
+    function getFilteredRecords() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedProgram = programSelect.value;
 
-      return students.filter((s) => {
-        const matchesProgram = prog === "ALL" || s.program === prog;
+      return records.filter((item) => {
+        const matchesProgram = selectedProgram === "ALL" || item.program === selectedProgram;
         const matchesQuery =
-          !q ||
-          s.reg_no.toLowerCase().includes(q) ||
-          s.name.toLowerCase().includes(q) ||
-          s.program.toLowerCase().includes(q) ||
-          String(s.cgpa).includes(q);
+          !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.regId.toLowerCase().includes(query);
         return matchesProgram && matchesQuery;
       });
     }
 
-    function renderDashboard() {
-      const filtered = getFilteredStudents();
-      updateKPIs(filtered);
-      tableBody.innerHTML = "";
+    function render() {
+      const filtered = getFilteredRecords();
+      updateMetrics(filtered);
 
       if (filtered.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="6">No student records match the current filter.</td></tr>`;
+        recordsBody.innerHTML = `<tr><td colspan="5" class="empty-state">No matching student records found.</td></tr>`;
         return;
       }
 
-      filtered.forEach((student) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${student.reg_no}</strong></td>
-          <td>${student.name}</td>
-          <td>${student.program}</td>
-          <td>${Number(student.cgpa).toFixed(2)}</td>
-          <td>${getStandingBadge(student.cgpa)}</td>
-          <td>
-            <button type="button" class="btn-danger-sm" onclick="removeStudent('${student.reg_no}')">
-              Remove
-            </button>
-          </td>
-        `;
-        tableBody.appendChild(tr);
-      });
+      recordsBody.innerHTML = filtered
+        .map(
+          (item) => `
+          <tr>
+            <td><span class="reg-id">${item.regId}</span></td>
+            <td>${item.name}</td>
+            <td>${item.program}</td>
+            <td class="cgpa-cell">${item.cgpa.toFixed(2)}</td>
+            <td>${formatStanding(item.cgpa)}</td>
+          </tr>
+        `
+        )
+        .join("");
     }
 
-    window.removeStudent = function (regNo) {
-      students = students.filter((s) => s.reg_no !== regNo);
-      statusMessage.textContent = `Removed record ${regNo}.`;
-      renderDashboard();
-    };
-
-    filterForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const filtered = getFilteredStudents();
-      statusMessage.textContent = `Showing ${filtered.length} of ${students.length} student record(s).`;
-      renderDashboard();
-    });
-
-    resetFiltersBtn.addEventListener("click", () => {
+    searchInput.addEventListener("input", render);
+    programSelect.addEventListener("change", render);
+    resetBtn.addEventListener("click", () => {
       searchInput.value = "";
-      programFilter.value = "ALL";
-      statusMessage.textContent = "Filters reset — showing all records.";
-      renderDashboard();
+      programSelect.value = "ALL";
+      render();
     });
 
-    addStudentForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const regNo = document.getElementById("regNoInput").value.trim();
-      const name = document.getElementById("nameInput").value.trim();
-      const program = document.getElementById("programInput").value;
-      const cgpa = parseFloat(document.getElementById("cgpaInput").value);
-
-      if (!regNo || !name || Number.isNaN(cgpa) || cgpa < 0 || cgpa > 4) {
-        statusMessage.textContent = "Please enter valid student details (CGPA between 0.00 and 4.00).";
-        return;
-      }
-
-      const duplicate = students.some((s) => s.reg_no.toLowerCase() === regNo.toLowerCase());
-      if (duplicate) {
-        statusMessage.textContent = `Registration number "${regNo}" already exists in the list.`;
-        return;
-      }
-
-      students.push({ reg_no: regNo, name, program, cgpa });
-      addStudentForm.reset();
-      statusMessage.textContent = `Added student "${name}" (${regNo}).`;
-      renderDashboard();
-    });
-
-    renderDashboard();
+    render();
   </script>
 </body>
 </html>
